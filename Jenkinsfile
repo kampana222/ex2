@@ -10,14 +10,25 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Build Successful'
+                echo 'Checking python application'
+                bat'"C:\\Users\\kampa\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m py_compile app.py'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Test Successful'
+                echo 'Executing automated tests'
+                bat '"C:\\Users\\kampa\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m unittest app'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI pipeline completed successfully'
+        }
+        failure {
+            echo 'CI pipeline failed'
         }
     }
 }
